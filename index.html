@@ -151,13 +151,6 @@ body[data-cat]{background:color-mix(in srgb, var(--cat-bg) 55%, var(--paper))}
 .actions .primary{background:var(--cat-ink, var(--accent));color:var(--on-cat);border-radius:18px 12px 16px 11px / 12px 17px 11px 16px}
 .actions .secondary{border-radius:12px 16px 11px 17px / 16px 11px 17px 12px}
 .turn .eyebrow{color:var(--cat-ink, var(--muted))}
-.hero .shapes svg:nth-child(1){color:var(--roots)}
-.hero .shapes svg:nth-child(2){color:var(--wonder)}
-.hero .shapes svg:nth-child(3){color:var(--mirror)}
-.hero .shapes svg:nth-child(4){color:var(--deep)}
-.hero .shapes svg:nth-child(5){color:var(--play)}
-.hero .shapes svg:nth-child(6){color:var(--wild)}
-.hero .shapes svg:nth-child(7){color:var(--kids)}
 .cat > svg{color:var(--cat)}
 .cat:not(:has(input:checked)) .lbl,.cat:not(:has(input:checked)) > svg{opacity:.5}
 
@@ -243,13 +236,24 @@ html.splash-open,html.splash-open body{overflow:hidden}
   -webkit-mask:var(--sketch-img) center/contain no-repeat;mask:var(--sketch-img) center/contain no-repeat}
 .splash .splash-title{margin:0;font-family:var(--title);font-weight:400;font-size:clamp(40px,min(15vw,8.5dvh),66px);line-height:.98;text-transform:none;letter-spacing:0;color:var(--ink)}
 .splash-shapes{display:flex;gap:9px;justify-content:flex-start}
-.splash-shapes svg:nth-child(1){color:var(--roots)}.splash-shapes svg:nth-child(2){color:var(--wonder)}.splash-shapes svg:nth-child(3){color:var(--mirror)}
-.splash-shapes svg:nth-child(4){color:var(--deep)}.splash-shapes svg:nth-child(5){color:var(--play)}.splash-shapes svg:nth-child(6){color:var(--wild)}.splash-shapes svg:nth-child(7){color:var(--kids)}
 .splash-sub{margin:0;font-family:var(--display);font-size:clamp(15px,4.4vw,18px);line-height:1.5;color:var(--muted);max-width:30ch;text-wrap:pretty}
 .splash-actions{display:flex;flex-direction:column;align-items:center;gap:4px}
 .splash-actions .primary{width:100%;min-height:54px;font-size:17px;border-radius:14px}
-.titlebtn{all:unset;cursor:pointer;border-radius:8px}
-.titlebtn:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.splash .splash-lead{margin:0;font-family:var(--display);font-weight:600;font-size:clamp(18px,5vw,22px);line-height:1.35;color:var(--ink);max-width:24ch;text-wrap:balance}
+.splash .how-title{font-size:clamp(34px,min(10.5vw,6.4dvh),50px);line-height:1.02}
+.splash-head .backbtn{margin:-8px 0 0 -4px}
+.how-art{max-height:26dvh;max-width:calc(26dvh * 1.7);aspect-ratio:1.7;height:auto;-webkit-mask:radial-gradient(closest-side,#000 40%,transparent);mask:radial-gradient(closest-side,#000 40%,transparent)}
+.splash-art.how-art i{-webkit-mask-size:323.5% auto;mask-size:323.5% auto;-webkit-mask-position:50% 30.6%;mask-position:50% 30.6%}
+.how-note{margin:0;position:relative;padding-top:16px;font-family:var(--display);font-size:16px;line-height:1.5;color:var(--ink);text-wrap:pretty}
+.how-note::before{content:"";position:absolute;top:0;left:0;width:72px;height:8px;background:var(--accent);-webkit-mask:var(--rule) left/100% 100% no-repeat;mask:var(--rule) left/100% 100% no-repeat}
+#setup[data-step="players"] [data-stepof="game"],#setup[data-step="game"] [data-stepof="players"]{display:none}
+.stephead{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.stephead .backbtn{margin-left:-4px}
+.stephead h1{font-family:var(--title);font-weight:400;font-size:clamp(30px,8.5vw,42px);line-height:1.08;letter-spacing:0;color:var(--ink);outline:none;text-wrap:balance}
+.stephead .lede{margin:0;font-family:var(--display);font-size:17px;line-height:1.5;color:var(--muted);max-width:34ch;text-wrap:pretty}
+.firsttip{margin:0;font-size:14px;line-height:1.5;color:var(--muted);text-wrap:pretty}
+.firsttip b{color:var(--ink);font-weight:600}
+.splash-title:focus{outline:none}
 @media (prefers-reduced-motion: reduce){.splash{transition:none}}
 .gate{position:fixed;inset:0;z-index:25;display:flex;align-items:center;justify-content:center;padding:24px max(20px, env(safe-area-inset-right,0px)) 24px max(20px, env(safe-area-inset-left,0px));background:color-mix(in srgb, var(--paper) 72%, transparent);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .gate-card{width:100%;max-width:380px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px 22px 22px;display:flex;flex-direction:column;gap:10px;text-align:center;box-shadow:0 24px 60px -30px rgba(0,0,0,.45)}
@@ -268,32 +272,36 @@ h2 .opt{font-size:12px;font-weight:500;letter-spacing:0;text-transform:none;colo
 <div class="wrap">
 
   <!-- SETUP -->
-  <div id="setup" style="display:flex;flex-direction:column;gap:28px">
-    <header class="hero">
-      <div class="shapes" id="heroShapes" aria-hidden="true"></div>
-      <h1><button class="titlebtn" id="titleBtn" type="button" aria-label="Tell Me One, back to the cover">Tell Me One</button></h1>
-      <p class="lede">Pull a card, tell a story. A conversation game for any group, big or small.</p>
-      <p class="note">Tell the whole story, give the short version, or pass. Keep it fun.</p>
+  <div id="setup" data-step="players" style="display:flex;flex-direction:column;gap:28px">
+    <header class="stephead" data-stepof="players">
+      <button class="backbtn" id="playersBack" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Back</button>
+      <h1 id="h-players" tabindex="-1">Who’s around the table?</h1>
+      <p class="lede">Add who’s playing so Tell Me One knows who to ask, who can answer, and whose turn is next.</p>
     </header>
 
-    <section aria-labelledby="h-players">
-      <h2 id="h-players">Who's playing</h2>
-      <p class="note sample" id="exampleNote">This is a sample family. Clear it, add who’s playing, and tap Quick start. Everything else is already set.</p>
-      <p class="note" id="orderNote" hidden>Add who’s playing and tap Quick start. Everything else is already set. Seating order helps, but any order works.</p>
+    <section aria-labelledby="h-players" data-stepof="players">
+      <p class="note sample" id="exampleNote">These are sample players. Clear them and add who’s playing.</p>
+      <p class="note" id="orderNote" hidden>Seating order helps, but any order works.</p>
       <div class="players" id="players"></div>
       <div class="row">
         <button class="ghost" id="addPlayer" type="button">+ Add a player</button>
-        <button class="ghost" id="clearSample" type="button">Clear sample family</button>
+        <button class="ghost" id="clearSample" type="button">Clear sample players</button>
       </div>
     </section>
 
-    <section aria-labelledby="h-cats">
+    <header class="stephead" data-stepof="game">
+      <button class="backbtn" id="gameBack" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Back</button>
+      <h1 id="h-game" tabindex="-1">Pick your game.</h1>
+      <p class="lede">Choose the categories and how you’d like to play. You can always keep it simple and start playing.</p>
+    </header>
+
+    <section aria-labelledby="h-cats" data-stepof="game">
       <h2 id="h-cats">Cards in the bowl <span class="opt">Optional · all on</span></h2>
       <div class="cats" id="cats"></div>
     </section>
 
-    <section aria-labelledby="h-mode">
-      <h2 id="h-mode">How to play <span class="opt">Optional</span></h2>
+    <section aria-labelledby="h-mode" data-stepof="game">
+      <h2 id="h-mode">How you’ll play <span class="opt">Optional</span></h2>
       <div class="seg" role="radiogroup" aria-labelledby="h-mode">
         <label><input type="radio" name="mode" id="modeTable" value="table"><b>Around the table</b><span>Pass after every card</span></label>
         <label><input type="radio" name="mode" id="modeInterview" value="interview"><b>Interview mode</b><span>3 questions, then pass</span></label>
@@ -302,14 +310,14 @@ h2 .opt{font-size:12px;font-weight:500;letter-spacing:0;text-transform:none;colo
       <p class="note">About 2 rounds. Stay as long as you like.</p>
     </section>
 
-    <details class="moreopts" id="moreOpts">
+    <details class="moreopts" id="moreOpts" data-stepof="game">
       <summary><span>More options</span><svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
       <div class="moreopts-body">
     <section aria-labelledby="h-own">
       <h2 id="h-own">Add your own questions</h2>
       <form class="addq" id="addQ">
         <label class="sr" for="newQ" hidden>Question</label>
-        <input class="field" id="newQ" placeholder="Add a family question…" autocomplete="off">
+        <input class="field" id="newQ" placeholder="Add a question…" autocomplete="off">
         <select class="field" id="newQCat" aria-label="Category"></select>
         <button class="secondary" type="submit">Add</button>
       </form>
@@ -342,6 +350,7 @@ h2 .opt{font-size:12px;font-weight:500;letter-spacing:0;text-transform:none;colo
     </div>
     <div class="turn"><span class="eyebrow" id="turnGroup"></span><h2 id="turnName"></h2><div class="steps" id="steps" hidden></div></div>
 
+    <p class="firsttip" id="firstTip" hidden><b>That’s the game.</b> Tell the whole story, give the short version, or pass. Keep it fun.</p>
     <article class="qcard" id="qcard" aria-live="polite">
       <span class="inkmark" id="inkmark" aria-hidden="true"></span>
       <div class="top"><span class="catname" id="catName"></span><span class="who" id="catWho"></span></div>
@@ -397,7 +406,7 @@ h2 .opt{font-size:12px;font-weight:500;letter-spacing:0;text-transform:none;colo
   <section class="suggest" id="suggest" aria-labelledby="h-suggest">
     <div class="suggest-head">
       <h2 id="h-suggest">Got a great question?</h2>
-      <p class="note">Send it in. Good ones may end up in the deck for every family that plays.</p>
+      <p class="note">Send it in. Good ones may end up in the deck for everyone who plays.</p>
     </div>
     <button class="secondary" id="suggestOpen" type="button" aria-expanded="false" aria-controls="suggestForm">Suggest a question</button>
     <form id="suggestForm" class="suggest-form" hidden novalidate>
@@ -426,15 +435,15 @@ h2 .opt{font-size:12px;font-weight:500;letter-spacing:0;text-transform:none;colo
 </div>
 
 <div class="dock" id="dock">
-  <div class="in"><p id="dockNote"></p><button class="secondary" id="resumeBtn" type="button" hidden></button><button class="primary" id="startBtn" type="button">Quick start</button></div>
+  <div class="in"><p id="dockNote"></p><button class="secondary" id="startBtn" type="button">Quick start</button><button class="primary" id="nextStep" type="button">Next: pick your game</button></div>
 </div>
 <section class="splash" id="splash" aria-label="Welcome to Tell Me One">
-  <div class="splash-in">
+  <div class="splash-in" id="welcomePanel">
     <div class="splash-head">
       <div class="splash-shapes" id="splashShapes" aria-hidden="true"></div>
       <h2 class="splash-title">Tell<br>Me One</h2>
-      <p class="splash-sub">Simple prompts for actual conversations, anywhere people gather.</p>
-      <p class="splash-phone"><b>One phone. Everyone plays.</b> No downloads for everyone else. Pass the phone around, read the question aloud, and let the conversation take it from there.</p>
+      <p class="splash-lead">A good question can take you anywhere.</p>
+      <p class="splash-sub">Tell Me One is a game of stories, surprises, and getting to know each other a little better.</p>
     </div>
     <div class="splash-top">
       <div class="splash-art" role="img" aria-label="Ink drawing of a grandmother, two parents and a toddler laughing around a kitchen table, passing a phone"><i></i></div>
@@ -442,6 +451,20 @@ h2 .opt{font-size:12px;font-weight:500;letter-spacing:0;text-transform:none;colo
     <div class="splash-actions">
       <button class="primary" id="playBtn" type="button">Let’s play</button>
       <button class="linkbtn" id="splashResume" type="button" hidden></button>
+    </div>
+  </div>
+  <div class="splash-in" id="howPanel" hidden>
+    <div class="splash-head">
+      <button class="backbtn" id="howBack" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Back</button>
+      <h2 class="splash-title how-title" id="howTitle" tabindex="-1">One phone.<br>Everyone plays.</h2>
+      <p class="splash-sub">No downloads for everyone else. Pass the phone around, read the question aloud, and let the conversation take it from there.</p>
+    </div>
+    <div class="splash-top">
+      <div class="splash-art how-art" aria-hidden="true"><i></i></div>
+    </div>
+    <p class="how-note">Tell the whole story, give the short version, or pass. Keep it fun.</p>
+    <div class="splash-actions">
+      <button class="primary" id="howNext" type="button">Add players</button>
     </div>
   </div>
 </section>
@@ -462,8 +485,10 @@ const SHAPES = {
   heart:'<path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.6 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/>',
   moon:'<path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/>'
 };
-/* Inked shapes: two passes with a slight wobble, matching the cover illustration's pen line. */
-const inkIcon = (s, size, sw) => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><g filter="url(#ink)" stroke-width="${sw}">${SHAPES[s]}</g><g filter="url(#ink2)" stroke-width="${sw*0.45}" opacity=".55" transform="translate(.6 .4)">${SHAPES[s]}</g></svg>`;
+/* Inked shapes: one hand-drawn outline with a slight wobble, matching the cover illustration's pen line. */
+const inkIcon = (s, size, sw, single, color) => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"${color ? ` style="color:${color}"` : ''}><g filter="url(#ink)" stroke-width="${sw}">${SHAPES[s]}</g></svg>`;
+/* The seven category marks, in the same order as the setup grid, each in its own color. */
+const shapeRow = (size, sw) => Object.keys(CATS).map(k => inkIcon(CATS[k].shape, size, sw, true, `var(--${k})`)).join('');
 const DRAWN_CHECK = `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path filter="url(#ink)" stroke-width="1.6" d="M4.2 4.6 C 9 4 15 4.3 19.6 4.4 C 19.9 9.5 19.7 14.6 19.8 19.5 C 14.6 19.9 9.4 19.6 4.3 19.7 C 4 14.6 4.4 9.6 4.2 4.6 Z"/><path class="mark" filter="url(#ink)" stroke-width="2.6" d="M6.5 12.8 C 8.2 14.2 9.4 15.6 10.4 17.2 C 12.6 12.4 15.6 8.6 20.4 4.2"/></svg>`;
 const icon = (s, size, sw) => `<svg width="${size||16}" height="${size||16}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw||2.2}" stroke-linejoin="round" aria-hidden="true">${SHAPES[s]}</svg>`;
 
@@ -564,7 +589,7 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>'
 const $ = id => document.getElementById(id);
 
 const examplePlayers = () => [
-  ['Tillie','grand'],['Ted','adult'],['Roxane','adult'],['Malcolm','teen'],['Willa','little']
+  ['Tillie','grand'],['Ted','adult'],['Malcolm','teen'],['Willa','little']
 ].map(([name,group]) => ({id:uid(), name, group}));
 const EXAMPLE = examplePlayers();
 
@@ -574,7 +599,8 @@ let state = {
   cats:{roots:true, wonder:true, mirror:true, deep:true, play:true, kids:true, wild:true},
   custom:[], mode:'table',
   deck:[], idx:0, turn:0, spotlight:null, answerer:null, roundCount:0, played:0, history:[], turnsDone:0, promptAt:2,
-  gameMode:'table', q:1, swapUsed:false
+  gameMode:'table', q:1, swapUsed:false,
+  step:'players', introSeen:false, tipSeen:false, tip:false
 };
 /* The game in progress is saved separately so it can be resumed at the next gathering. */
 const GAME_KEY = KEY + '-game';
@@ -600,14 +626,15 @@ function load(){
   try{
     const raw = localStorage.getItem(KEY); if(!raw) return;
     const s = JSON.parse(raw);
-    ['players','custom','example','mode'].forEach(k => { if(s[k] !== undefined) state[k] = s[k]; });
+    ['players','custom','example','mode','introSeen','tipSeen'].forEach(k => { if(s[k] !== undefined) state[k] = s[k]; });
+    if(s.example) state.players = examplePlayers();  /* untouched sample: always show the current one */
     if(s.cats) Object.keys(state.cats).forEach(k => { if(typeof s.cats[k] === 'boolean') state.cats[k] = s.cats[k]; });
   }catch(e){}
 }
 function save(){
   try{
-    const {players,cats,custom,example,mode} = state;
-    localStorage.setItem(KEY, JSON.stringify({players,cats,custom,example,mode}));
+    const {players,cats,custom,example,mode,introSeen,tipSeen} = state;
+    localStorage.setItem(KEY, JSON.stringify({players,cats,custom,example,mode,introSeen,tipSeen}));
   }catch(e){}
 }
 
@@ -628,7 +655,6 @@ function track(name, params){ try{ if(typeof window.gtag === 'function') window.
 
 /* ---------- SETUP ---------- */
 function renderSetup(){
-  $('heroShapes').innerHTML = ['tri','star','circle','diamond','square','heart','moon'].map(s => icon(s,22,2)).join('');
   $('exampleNote').hidden = !state.example;
   $('orderNote').hidden = state.example;
   $('clearSample').hidden = !state.example;
@@ -644,14 +670,14 @@ function renderSetup(){
     </div>`).join('');
   $('cats').innerHTML = Object.entries(CATS).map(([k,c]) => {
     const n = c.q.length + state.custom.filter(x => x.cat===k).length;
-    return `<label class="cat" data-cat="${k}">${inkIcon(c.shape,22,1.9)}
+    return `<label class="cat" data-cat="${k}">${inkIcon(c.shape,22,1.9,true)}
       <span class="lbl"><b>${c.name}</b><span>${esc(c.label || c.who)} · ${n} card${n===1?'':'s'}</span></span>
       <span class="tick" aria-hidden="true">${DRAWN_CHECK}</span>
       <input type="checkbox" id="cat-${k}" data-cat="${k}"${state.cats[k]?' checked':''} aria-label="${c.name} cards"></label>`;
   }).join('');
   $('newQCat').innerHTML = Object.entries(CATS).map(([k,c]) => `<option value="${k}">${c.name}</option>`).join('');
   $('customs').innerHTML = state.custom.map(c => `
-    <div class="custom" data-cat="${c.cat}">${icon(CATS[c.cat].shape,14,2.2)}<p>${esc(c.t)}</p>
+    <div class="custom" data-cat="${c.cat}">${inkIcon(CATS[c.cat].shape,16,2,true)}<p>${esc(c.t)}</p>
       <button class="icon-btn" style="width:36px;height:36px" type="button" data-delq="${c.id}" aria-label="Delete this question">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>`).join('');
   $('modeTable').checked = state.mode !== 'interview'; $('modeInterview').checked = state.mode === 'interview';
@@ -665,26 +691,33 @@ document.querySelectorAll('input[name="mode"]').forEach(r => r.addEventListener(
 function deckSize(){
   return Object.keys(CATS).filter(k => state.cats[k]).reduce((n,k) => n + CATS[k].q.length + state.custom.filter(x => x.cat===k).length, 0);
 }
+/* Setup is two steps on one screen: who's playing, then the game. The dock changes with the step. */
 function updateDock(){
-  const n = deckSize(), p = named().length;
-  $('dockNote').textContent = !n ? 'Turn on at least one kind of card.' : p < 2 ? 'Add at least two players.' : `${p} players · ${n} cards`;
-  $('startBtn').disabled = !n || p < 2 || state.example;
-  if(state.example && n) $('dockNote').textContent = 'Swap in your players to start.';
-  const g = loadGame();
-  $('resumeBtn').hidden = !g;
-  $('resetGameBtn').hidden = !g;
-  $('startBtn').textContent = g ? 'New game' : 'Quick start';
-  if(g){
-    const left = g.deck.length - g.idx;
-    $('resumeBtn').textContent = `Resume ${g.gameMode === 'interview' ? 'interviews' : 'game'} · ${left} left`;
-  }
+  const n = deckSize(), p = named().length, game = state.step === 'game';
+  const playersOk = p >= 2 && !state.example;
+  $('dockNote').textContent = state.example ? 'Swap in your players to continue.' : p < 2 ? 'Add at least two players.'
+    : !n ? 'Turn on at least one kind of card.' : `${p} players · ${n} cards`;
+  $('startBtn').hidden = game;
+  $('startBtn').disabled = !playersOk || !n;
+  $('nextStep').disabled = game ? !playersOk || !n : !playersOk;
+  $('nextStep').textContent = game ? 'Start playing' : 'Next: pick your game';
+  $('resetGameBtn').hidden = !loadGame();
 }
+function setStep(step, focus){
+  state.step = step;
+  $('setup').dataset.step = step;
+  if(state.view === 'setup') $('suggest').hidden = step !== 'game';
+  updateDock(); window.scrollTo(0,0);
+  if(focus) $(step === 'game' ? 'h-game' : 'h-players').focus({preventScroll:true});
+}
+$('nextStep').addEventListener('click', () => { if(state.step === 'game') startGame(); else setStep('game', true); });
+$('gameBack').addEventListener('click', () => setStep('players', true));
+$('playersBack').addEventListener('click', () => openSplash(true, state.fromPanel || 'welcome'));
 function resumeGame(){
   const g = loadGame(); if(!g) return;
   Object.assign(state, g); state.history = [];
   show('play'); keepAwake(); renderCard(true);
 }
-$('resumeBtn').addEventListener('click', () => { track('game_resume', {source:'setup'}); resumeGame(); });
 
 $('players').addEventListener('input', e => {
   const el = e.target, p = state.players.find(x => x.id === el.dataset.pid); if(!p) return;
@@ -707,7 +740,7 @@ $('clearSample').addEventListener('click', () => {
   state.players = [{id:uid(), name:'', group:'adult'}, {id:uid(), name:'', group:'adult'}];
   state.example = false; clearGame(); save(); renderSetup();
   const el = $('pname-' + state.players[0].id); if(el) el.focus();
-  toast('Sample family cleared. Add your players.');
+  toast('Sample players cleared. Add who’s playing.');
 });
 $('addPlayer').addEventListener('click', () => {
   const p = {id:uid(), name:'', group:'adult'}; state.players.push(p); save(); renderSetup();
@@ -768,7 +801,10 @@ function startGame(){
   state.players.forEach((p,i) => { if(RANK[p.group] < RANK[state.players[youngest].group]) youngest = i; });
   state.turn = youngest; state.roundCount = 0; state.turnsDone = 0; state.promptAt = 2; state.spotlight = null; state.answerer = null; state.history = [];
   state.gameMode = state.mode === 'interview' ? 'interview' : 'table'; state.q = 1; state.swapUsed = false;
+  /* Interview mode never draws a card nobody here can answer, so leave those out and the count stays true. */
+  if(state.gameMode === 'interview') state.deck = state.deck.filter(c => state.players.some(p => eligible(c, p)));
   if(state.gameMode === 'interview' && !bringEligible() && !nextInterview()){ toast('No cards fit these players. Turn on more categories.'); return; }
+  state.tip = !state.tipSeen; state.tipSeen = true;
   save(); show('play'); keepAwake(); renderCard(true);
   track('game_start', {mode: state.gameMode, players: state.players.length, cards: state.deck.length});
 }
@@ -871,9 +907,9 @@ function renderCard(animate){
   $('putBack').textContent = iv && state.swapUsed ? 'Skip used' : 'Skip this card';
   $('putBack').disabled = iv && state.swapUsed;
   document.body.dataset.cat = c.cat;
-  $('inkmark').innerHTML = inkIcon(meta.shape, 44, 1.5);
+  $('inkmark').innerHTML = inkIcon(meta.shape, 44, 1.7);
   requestAnimationFrame(drawEdge);
-  $('catName').innerHTML = icon(meta.shape,16,2.2) + esc(meta.name) + (c.own ? ' <span class="muted" style="letter-spacing:0;text-transform:none;font-weight:500">· yours</span>' : '');
+  $('catName').innerHTML = inkIcon(meta.shape,18,2,true) + esc(meta.name) + (c.own ? ' <span class="muted" style="letter-spacing:0;text-transform:none;font-weight:500">· yours</span>' : '');
   $('catWho').textContent = whoLabel(c.who);
   $('question').textContent = c.t;
   $('readBtn').hidden = false;
@@ -885,6 +921,7 @@ function renderCard(animate){
   $('nextBtn').textContent = state.idx === state.deck.length-1 ? 'Finish'
     : iv && state.q >= 3 ? `Next interview → ${nextP.name}` : iv ? 'Next question' : `Next card → ${nextP.name}`;
   $('backBtn').disabled = !state.history.length;
+  $('firstTip').hidden = !(state.tip && state.idx === 0);
   saveGame();
   if(animate){ const q = $('qcard'); q.classList.remove('enter'); void q.offsetWidth; q.classList.add('enter'); }
 }
@@ -939,7 +976,7 @@ function advanceTurn(){
 $('nextBtn').addEventListener('click', () => {
   if(state.idx >= state.deck.length-1){ state.played++; clearGame(); track('deck_finished', {mode: state.gameMode, cards_played: state.played}); finish(); return; }
   pushHistory();
-  state.played++;
+  state.played++; state.tip = false;
   state.idx++; state.spotlight = null; state.answerer = null;
   if(state.gameMode === 'interview'){
     if(state.q < 3 && bringEligible()){ state.q++; }
@@ -1011,7 +1048,7 @@ function renderRecap(){
 $('keepPlaying').addEventListener('click', resumeGame);
 $('again').addEventListener('click', () => startGame());
 $('again').textContent = 'New game';
-$('toSetup').addEventListener('click', () => { show('setup'); renderSetup(); });
+$('toSetup').addEventListener('click', () => { show('setup'); renderSetup(); setStep('players'); });
 $('startBtn').addEventListener('click', () => startGame());
 
 function show(v){
@@ -1020,7 +1057,7 @@ function show(v){
   $('dock').hidden = v !== 'setup';
   $('credit').hidden = v === 'play';
   requestAnimationFrame(fitDock);
-  $('suggest').hidden = v === 'play';
+  $('suggest').hidden = v === 'play' || (v === 'setup' && state.step !== 'game');
   if(v !== 'play') delete document.body.dataset.cat;
   window.scrollTo(0,0);
 }
@@ -1079,14 +1116,20 @@ function splashResumeLabel(){
   $('splashResume').hidden = !g;
   if(g){ const left = g.deck.length - g.idx; $('splashResume').textContent = `Resume ${g.gameMode === 'interview' ? 'interviews' : 'game'} · ${left} card${left===1?'':'s'} left`; }
 }
-function openSplash(animate){
+function splashPanel(which){
+  $('welcomePanel').hidden = which !== 'welcome'; $('howPanel').hidden = which !== 'how';
+  splash.setAttribute('aria-label', which === 'how' ? 'How to play Tell Me One' : 'Welcome to Tell Me One');
+  splash.scrollTop = 0;
+}
+function openSplash(animate, panel){
+  splashPanel(panel || 'welcome');
   splashResumeLabel();
-  $('splashShapes').innerHTML = ['tri','star','circle','diamond','square','heart','moon'].map(s => icon(s,20,2)).join('');
+  $('splashShapes').innerHTML = shapeRow(20, 1.9);
   splash.hidden = false; document.documentElement.classList.add('splash-open');
   behind().forEach(el => { if(el) el.inert = true; });
   if(animate){ splash.classList.add('up'); void splash.offsetHeight; }
   splash.classList.remove('up'); splash.scrollTop = 0;
-  if(animate) setTimeout(() => $('playBtn').focus({preventScroll:true}), 520);
+  if(animate) setTimeout(() => (panel === 'how' ? $('howTitle') : $('playBtn')).focus({preventScroll:true}), 520);
 }
 function closeSplash(then){
   if(splash.hidden){ if(then) then(); return; }
@@ -1099,9 +1142,15 @@ function closeSplash(then){
   splash.classList.add('up');
   setTimeout(finish, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 650);
 }
-$('playBtn').addEventListener('click', () => { track('cover_play'); closeSplash(); });
+/* First visit: Welcome → How to play → players. After that, Welcome goes straight to players. */
+function toPlayers(from){ state.fromPanel = from; closeSplash(() => { if(state.view !== 'setup'){ show('setup'); renderSetup(); } setStep('players'); }); }
+$('playBtn').addEventListener('click', () => {
+  track('cover_play');
+  if(state.introSeen) toPlayers('welcome'); else { splashPanel('how'); $('howTitle').focus({preventScroll:true}); }
+});
+$('howBack').addEventListener('click', () => { splashPanel('welcome'); $('playBtn').focus({preventScroll:true}); });
+$('howNext').addEventListener('click', () => { state.introSeen = true; save(); toPlayers('how'); });
 $('splashResume').addEventListener('click', () => { track('game_resume', {source:'cover'}); closeSplash(resumeGame); });
-$('titleBtn').addEventListener('click', () => openSplash(true));
 
 /* Hand-inked card edge, redrawn to the card's real size. */
 function drawEdge(){
