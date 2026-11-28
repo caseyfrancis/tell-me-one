@@ -691,7 +691,7 @@ function updateDock(){
   const n = deckSize(), p = named().length, game = state.step === 'game';
   const playersOk = p >= 2 && !state.example;
   $('dockNote').textContent = state.example ? 'Swap in your players to continue.' : p < 2 ? 'Add at least two players.'
-    : !n ? 'Turn on at least one kind of card.' : `${p} players · ${n} cards`;
+    : !n ? 'Turn on at least one kind of card.' : `${p} player${p===1?'':'s'}`;
   $('startBtn').hidden = game;
   $('startBtn').disabled = !playersOk || !n;
   $('nextStep').disabled = game ? !playersOk || !n : !playersOk;
